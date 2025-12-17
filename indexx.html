@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Virtual Mouse | Project</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Background */
+    .floating-bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 234, 255, 0.12);
+      animation: float 14s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-60px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Slides */
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding-top: 80px;
+      text-align: center;
+    }
+
+    .slide {
+      display: none;
+      padding: 20px;
+      animation: fade 0.8s ease-in-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff;
+      margin-bottom: 20px;
+    }
+
+    p, li, table {
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 80%;
+    }
+
+    table, th, td {
+      border: 1px solid #00eaff;
+    }
+
+    th, td {
+      padding: 10px;
+    }
+
+    ol {
+      text-align: left;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .btn {
+      background: #00eaff;
+      color: #000;
+      border: none;
+      padding: 10px 25px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 10px;
+    }
+
+    .btn:hover {
+      background: #009bb8;
+    }
+
+    .footer {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 15px;
+    }
+        @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+      }
+
+      .container {
+        padding-top: 40px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      p, li {
+        font-size: 16px;
+      }
+
+      .slide {
+        padding: 10px;
+      }
+
+      table {
+        width: 100%;
+        font-size: 14px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      th, td {
+        padding: 6px;
+      }
+
+      .btn {
+        font-size: 16px;
+        padding: 8px 18px;
+        margin: 10px 5px;
+      }
+
+      .footer {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      p, li {
+        font-size: 15px;
+      }
+
+      .btn {
+        width: 45%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+<div class="floating-bg">
+  <div class="circle" style="width:100px;height:100px;top:15%;left:20%;"></div>
+  <div class="circle" style="width:140px;height:140px;top:65%;left:70%;"></div>
+  <div class="circle" style="width:80px;height:80px;top:45%;left:45%;"></div>
+</div>
+
+<div class="container">
+
+  <!-- Slide 1 -->
+  <div class="slide" style="display:block;">
+    <h1>AI Virtual Mouse</h1>
+    <p>
+      The AI Virtual Mouse is a computer-vision based system that allows users
+      to control the mouse cursor using hand gestures instead of a physical mouse.
+      It enables touch-free interaction using a webcam and artificial intelligence.
+    </p>
+    <div class="footer">Version 1.0</div>
+    <div class="signature">— Samriddha Adak & Ayush Samanta</div>
+    
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h1>Demo (Proof of Work)</h1>
+    <p>
+      Live hand tracking using MediaPipe detects finger landmarks
+      and maps movements directly to the system cursor in real time.
+    </p>
+    <p><em></em></p>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h1>Technologies Used</h1>
+    <p>
+      ✔ Python <br>
+      ✔ OpenCV <br>
+      ✔ MediaPipe Hands <br>
+      ✔ NumPy <br>
+      ✔ PyAutoGUI <br>
+      ✔ Webcam
+    </p>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h1>System Architecture</h1>
+    <p>
+      Webcam → OpenCV → MediaPipe Hands → Gesture Logic → PyAutoGUI → Mouse Control
+    </p>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <h1>Gesture Mapping</h1>
+    <table>
+      <tr>
+        <th>Gesture</th>
+        <th>Condition</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>Index finger up</td>
+        <td>Only index detected</td>
+        <td>Move cursor</td>
+      </tr>
+      <tr>
+        <td>Index + Middle</td>
+        <td>Distance &lt; threshold</td>
+        <td>Left click</td>
+      </tr>
+      <tr>
+        <td>Index & Thumb Touch</td>
+ <td>Distance &lt; threshold</td>
+         <td>Drag</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide">
+    <h1>Code Logic Flow</h1>
+    <p>
+      Capture Frame → Detect Hand → Extract Landmarks → Analyze Gesture →
+      Perform Mouse Action
+    </p>
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide">
+    <h1>Performance Metrics</h1>
+    <p>
+      ✔ Accuracy: ~90% <br>
+      ✔ FPS: 25–30 <br>
+      ✔ Response Delay: ~40 ms <br>
+      ✔ Optimal Lighting: Medium to bright
+    </p>
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide">
+    <h1>Problems & Solutions</h1>
+    <p>
+      • Cursor shaking → smoothing applied <br>
+      • False clicks → distance threshold tuning <br>
+      • Low light issues → brightness normalization
+    </p>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="slide">
+    <h1>Ethics & Safety</h1>
+    <p>
+      • No video data is stored <br>
+      • Works completely offline <br>
+      • Camera is used only while the program is running
+    </p>
+  </div>
+
+  <!-- Slide 10 -->
+  <div class="slide">
+    <h1>Future Scope</h1>
+    <p>
+      ⭐ Adaptive gesture learning <br>
+      ⭐ User-specific calibration <br>
+      ⭐ Depth-based hand tracking <br>
+      ⭐ AR/VR integration
+    </p>
+  </div>
+
+  <!-- Slide 11 -->
+  <div class="slide">
+    <h1>Thank You</h1>
+    <p>
+      This project demonstrates how AI and Computer Vision can
+      enable natural and touch-free human-computer interaction.
+      <br><br>
+      <strong>Presented by:</strong> SAMRIDDHA ADAK
+    </p>
+  </div>
+
+  <button class="btn" onclick="changeSlide(-1)">Previous</button>
+  <button class="btn" onclick="changeSlide(1)">Next</button>
+
+</div>
+
+<script>
+  let index = 0;
+  const slides = document.getElementsByClassName("slide");
+
+  function changeSlide(n) {
+    slides[index].style.display = "none";
+    index = (index + n + slides.length) % slides.length;
+    slides[index].style.display = "block";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") changeSlide(1);
+    if (e.key === "ArrowLeft") changeSlide(-1);
+  });
+</script>
+
+</body>
+</html>
